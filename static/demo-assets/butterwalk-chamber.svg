@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 750" width="1200" height="750">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1b242f"/>
+      <stop offset="100%" stop-color="#0f151c"/>
+    </linearGradient>
+    <radialGradient id="medallion" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2d699"/>
+      <stop offset="70%" stop-color="#c99a44"/>
+      <stop offset="100%" stop-color="#7a561e"/>
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="750" fill="url(#bg)"/>
+  <!-- Coffered Plaster Ceiling Detail -->
+  <rect x="80" y="70" width="1040" height="610" fill="#1f2a36" stroke="#d99b26" stroke-width="4"/>
+  <rect x="115" y="105" width="970" height="540" fill="none" stroke="#d99b26" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="10 6"/>
+  <!-- Ornate Jacobethan Ribbing -->
+  <g stroke="#e8dec8" stroke-width="5" fill="none" opacity="0.85">
+    <path d="M160,150 Q600,260 1040,150"/>
+    <path d="M160,600 Q600,490 1040,600"/>
+    <path d="M160,150 Q290,375 160,600"/>
+    <path d="M1040,150 Q910,375 1040,600"/>
+    <circle cx="600" cy="375" r="155"/>
+  </g>
+  <!-- Central Royal Arms Plaster Medallion -->
+  <circle cx="600" cy="375" r="115" fill="url(#medallion)" stroke="#f4f1ea" stroke-width="4"/>
+  <text x="600" y="362" text-anchor="middle" fill="#1c140a" font-family="Georgia, serif" font-size="30" font-weight="bold">CR · 1640</text>
+  <text x="600" y="402" text-anchor="middle" fill="#1c140a" font-family="Georgia, serif" font-size="18" letter-spacing="2">GREAT CHAMBER</text>
+  <text x="600" y="625" text-anchor="middle" fill="#d99b26" font-family="Georgia, serif" font-size="22" letter-spacing="3">PLASTERWORK &amp; CARVED OAK OVERMANTEL · DARTMOUTH MUSEUM</text>
+</svg>

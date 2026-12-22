@@ -1,0 +1,115 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userProfilePath() {
+      return /databases/$(database)/documents/users/$(request.auth.uid);
+    }
+
+    function hasRole(roles) {
+      return isSignedIn()
+        && exists(userProfilePath())
+        && get(userProfilePath()).data.role in roles;
+    }
+
+    function isContributor() {
+      return hasRole(['contributor']);
+    }
+
+    function isEditor() {
+      return hasRole(['editor']);
+    }
+
+    function isAdmin() {
+      return hasRole(['admin']);
+    }
+
+    function isEditorOrAdmin() {
+      return hasRole(['editor', 'admin']);
+    }
+
+    function isStaff() {
+      return hasRole(['contributor', 'editor', 'admin']);
+    }
+
+    function isValidExhibit(data) {
+      return data.schemaVersion == 1
+        && data.title is string && data.title.size() > 0 && data.title.size() <= 200
+        && data.slug is string && data.slug.size() > 0 && data.slug.size() <= 120
+        && data.summary is string && data.summary.size() <= 1000
+        && data.status in ['draft', 'in_review', 'published', 'archived']
+        && data.order is number
+        && data.version is number && data.version >= 1
+        && data.pages is list
+        && data.media is map;
+    }
+
+    function isValidRevision(data) {
+      return data.version is number && data.version >= 1
+        && data.savedAt is string
+        && data.savedBy is string
+        && data.snapshot is map
+        && data.snapshot.schemaVersion == 1;
+    }
+
+    // Exhibits collection
+    match /exhibits/{exhibitId} {
+      // Public kiosk clients may ONLY read published exhibits; staff can read all statuses.
+      allow read: if resource.data.status == 'published' || isStaff();
+
+      // Contributors may create drafts or submit directly for review; never publish or archive.
+      allow create: if isValidExhibit(request.resource.data) && (
+        (isContributor() && request.resource.data.status in ['draft', 'in_review'])
+        || isEditorOrAdmin()
+      );
+
+      // Contributors may only update exhibits that are currently draft/in_review
+      // and must keep status in draft/in_review. Editors/Admins have full update rights.
+      allow update: if isValidExhibit(request.resource.data) && (
+        (
+          isContributor()
+          && resource.data.status in ['draft', 'in_review']
+          && request.resource.data.status in ['draft', 'in_review']
+        )
+        || isEditorOrAdmin()
+      );
+
+      // Contributors cannot delete exhibits.
+      allow delete: if isEditorOrAdmin();
+
+      // Revision snapshots for version history & rollback
+      match /revisions/{revId} {
+        allow read: if isStaff();
+        allow create: if isStaff() && isValidRevision(request.resource.data);
+        allow update, delete: if isEditorOrAdmin();
+      }
+    }
+
+    // Staff user role assignments: users/{uid}.role
+    match /users/{uid} {
+      // Signed-in users can read their own role document; admins can read all user docs.
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+
+      // Only admins may create, modify, or delete role assignments.
+      allow create, update: if isAdmin()
+        && request.resource.data.role in ['contributor', 'editor', 'admin'];
+      allow delete: if isAdmin();
+    }
+
+    // Global Kiosk Display Settings (e.g. active visual theme)
+    match /settings/{settingId} {
+      allow read: if true;
+      allow create, update, delete: if isEditorOrAdmin();
+    }
+
+    // Deny all other paths by default
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

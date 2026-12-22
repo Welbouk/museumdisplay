@@ -1,0 +1,65 @@
+rules_version = '2';
+
+service firebase.storage {
+  match /b/{bucket}/o {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function userRole() {
+      return firestore.get(/databases/(default)/documents/users/$(request.auth.uid)).data.role;
+    }
+
+    function hasRole(roles) {
+      return isSignedIn()
+        && firestore.exists(/databases/(default)/documents/users/$(request.auth.uid))
+        && userRole() in roles;
+    }
+
+    function isStaff() {
+      return hasRole(['contributor', 'editor', 'admin']);
+    }
+
+    function isEditorOrAdmin() {
+      return hasRole(['editor', 'admin']);
+    }
+
+    function isValidImage() {
+      return request.resource.contentType.matches('image/(webp|jpeg|png|avif|svg\\+xml)')
+        && request.resource.size > 0
+        && request.resource.size <= 15 * 1024 * 1024;
+    }
+
+    function isValidVideo() {
+      return request.resource.contentType.matches('video/(mp4|webm)')
+        && request.resource.size > 0
+        && request.resource.size <= 150 * 1024 * 1024;
+    }
+
+    function isValidCaptions() {
+      return request.resource.contentType.matches('text/(vtt|plain)')
+        && request.resource.size > 0
+        && request.resource.size <= 2 * 1024 * 1024;
+    }
+
+    // Exhibit media uploads (images, videos, WebVTT subtitles)
+    match /media/{allPaths=**} {
+      // Public read enables kiosk playback & offline Cache Storage pre-caching
+      allow read: if true;
+
+      // Only authenticated museum staff may upload, subject to MIME and size limits
+      allow create, update: if isStaff()
+        && request.resource != null
+        && (isValidImage() || isValidVideo() || isValidCaptions());
+
+      // Only editors and admins may delete stored media files
+      allow delete: if isEditorOrAdmin();
+    }
+
+    // Deny all other paths by default
+    match /{allPaths=**} {
+      allow read, write: if false;
+    }
+  }
+}

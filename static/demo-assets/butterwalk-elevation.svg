@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#131c26"/>
+      <stop offset="55%" stop-color="#1e2d3d"/>
+      <stop offset="100%" stop-color="#2c3e50"/>
+    </linearGradient>
+    <linearGradient id="timber" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#3c2b1e"/>
+      <stop offset="100%" stop-color="#261a12"/>
+    </linearGradient>
+    <linearGradient id="plaster" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8dec8"/>
+      <stop offset="100%" stop-color="#cfc1a3"/>
+    </linearGradient>
+    <linearGradient id="roof" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#384452"/>
+      <stop offset="100%" stop-color="#222a33"/>
+    </linearGradient>
+    <linearGradient id="stone" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7c7a74"/>
+      <stop offset="50%" stop-color="#a6a196"/>
+      <stop offset="100%" stop-color="#6b6963"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7c86a" stop-opacity="0.75"/>
+      <stop offset="100%" stop-color="#d99b26" stop-opacity="0.18"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sky)"/>
+  <!-- Subtle architectural grid -->
+  <g stroke="#d99b26" stroke-opacity="0.08" stroke-width="1">
+    <line x1="0" y1="150" x2="1600" y2="150"/>
+    <line x1="0" y1="300" x2="1600" y2="300"/>
+    <line x1="0" y1="450" x2="1600" y2="450"/>
+    <line x1="0" y1="600" x2="1600" y2="600"/>
+    <line x1="0" y1="750" x2="1600" y2="750"/>
+    <line x1="200" y1="0" x2="200" y2="900"/>
+    <line x1="400" y1="0" x2="400" y2="900"/>
+    <line x1="600" y1="0" x2="600" y2="900"/>
+    <line x1="800" y1="0" x2="800" y2="900"/>
+    <line x1="1000" y1="0" x2="1000" y2="900"/>
+    <line x1="1200" y1="0" x2="1200" y2="900"/>
+    <line x1="1400" y1="0" x2="1400" y2="900"/>
+  </g>
+  <!-- Title Cartouche -->
+  <text x="80" y="72" fill="#d99b26" font-family="Georgia, serif" font-size="22" letter-spacing="4">ARCHITECTURAL ELEVATION · c. 1635–1640</text>
+  <text x="80" y="114" fill="#f4f1ea" font-family="Georgia, serif" font-size="40" font-weight="bold">THE BUTTERWALK, DUKE STREET</text>
+
+  <!-- Cobblestone street -->
+  <rect x="0" y="760" width="1600" height="140" fill="#171d24"/>
+  <line x1="0" y1="760" x2="1600" y2="760" stroke="#d99b26" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Steep Gabled Roofs (4 merchant bays) -->
+  <g fill="url(#roof)" stroke="#151b22" stroke-width="4">
+    <polygon points="180,320 350,145 520,320"/>
+    <polygon points="520,320 690,135 860,320"/>
+    <polygon points="860,320 1030,140 1200,320"/>
+    <polygon points="1200,320 1350,165 1470,320"/>
+  </g>
+  <!-- Roof dormers & timber bargeboards -->
+  <g stroke="#d99b26" stroke-opacity="0.55" stroke-width="3" fill="none">
+    <polyline points="180,320 350,145 520,320"/>
+    <polyline points="520,320 690,135 860,320"/>
+    <polyline points="860,320 1030,140 1200,320"/>
+    <polyline points="1200,320 1350,165 1470,320"/>
+  </g>
+
+  <!-- Top Jetty Floor (3rd Storey) -->
+  <rect x="175" y="320" width="1295" height="145" fill="url(#plaster)" stroke="#2c1e14" stroke-width="6"/>
+  <!-- Timber framing lines -->
+  <g stroke="url(#timber)" stroke-width="10">
+    <line x1="520" y1="320" x2="520" y2="465"/>
+    <line x1="860" y1="320" x2="860" y2="465"/>
+    <line x1="1200" y1="320" x2="1200" y2="465"/>
+    <line x1="175" y1="392" x2="1470" y2="392" stroke-width="6"/>
+  </g>
+  <!-- Oriel leaded windows on 3rd storey -->
+  <g>
+    <rect x="245" y="344" width="210" height="96" fill="url(#glow)" stroke="#2c1e14" stroke-width="7"/>
+    <rect x="585" y="344" width="210" height="96" fill="url(#glow)" stroke="#2c1e14" stroke-width="7"/>
+    <rect x="925" y="344" width="210" height="96" fill="url(#glow)" stroke="#2c1e14" stroke-width="7"/>
+    <rect x="1250" y="344" width="175" height="96" fill="url(#glow)" stroke="#2c1e14" stroke-width="7"/>
+  </g>
+
+  <!-- 2nd Storey (Great Chamber & Carved Corbels) -->
+  <rect x="195" y="465" width="1255" height="150" fill="url(#plaster)" stroke="#2c1e14" stroke-width="6"/>
+  <!-- Carved timber corbels along jetty overhang -->
+  <g fill="#5b3e26" stroke="#1e130c" stroke-width="2">
+    <path d="M180,465 L210,465 L205,495 L185,485 Z"/>
+    <path d="M510,465 L540,465 L535,495 L515,485 Z"/>
+    <path d="M850,465 L880,465 L875,495 L855,485 Z"/>
+    <path d="M1190,465 L1220,465 L1215,495 L1195,485 Z"/>
+    <path d="M1430,465 L1460,465 L1455,495 L1435,485 Z"/>
+  </g>
+  <!-- Great Chamber mullioned windows -->
+  <g>
+    <rect x="255" y="492" width="195" height="102" fill="url(#glow)" stroke="#2c1e14" stroke-width="7"/>
+    <rect x="565" y="488" width="250" height="108" fill="url(#glow)" stroke="#d99b26" stroke-width="5"/>
+    <rect x="935" y="492" width="195" height="102" fill="url(#glow)" stroke="#2c1e14" stroke-width="7"/>
+    <rect x="1245" y="492" width="160" height="102" fill="url(#glow)" stroke="#2c1e14" stroke-width="7"/>
+  </g>
+  <!-- Window mullions -->
+  <g stroke="#2c1e14" stroke-width="3">
+    <line x1="628" y1="488" x2="628" y2="596"/>
+    <line x1="690" y1="488" x2="690" y2="596"/>
+    <line x1="752" y1="488" x2="752" y2="596"/>
+    <line x1="565" y1="542" x2="815" y2="542"/>
+  </g>
+
+  <!-- Ground Floor Colonnade Arcade -->
+  <rect x="200" y="615" width="1245" height="145" fill="#121820"/>
+  <!-- Deep recessed museum shopfront & entrance -->
+  <rect x="225" y="635" width="1195" height="125" fill="#18202a" stroke="#2c3a49" stroke-width="2"/>
+  <!-- Carved Granite Columns (11 historic columns represented) -->
+  <g fill="url(#stone)" stroke="#2a2d30" stroke-width="2">
+    <rect x="210" y="615" width="28" height="145" rx="3"/>
+    <rect x="330" y="615" width="28" height="145" rx="3"/>
+    <rect x="450" y="615" width="28" height="145" rx="3"/>
+    <rect x="570" y="615" width="28" height="145" rx="3"/>
+    <rect x="690" y="615" width="28" height="145" rx="3"/>
+    <rect x="810" y="615" width="28" height="145" rx="3"/>
+    <rect x="930" y="615" width="28" height="145" rx="3"/>
+    <rect x="1050" y="615" width="28" height="145" rx="3"/>
+    <rect x="1170" y="615" width="28" height="145" rx="3"/>
+    <rect x="1290" y="615" width="28" height="145" rx="3"/>
+    <rect x="1410" y="615" width="28" height="145" rx="3"/>
+  </g>
+  <!-- Heavy oak bressummer beam above columns -->
+  <rect x="195" y="606" width="1255" height="18" fill="#3a2719" stroke="#1b110a" stroke-width="2"/>
+
+  <!-- Subtle architectural scale bar -->
+  <g transform="translate(80, 825)">
+    <line x1="0" y1="0" x2="260" y2="0" stroke="#d99b26" stroke-width="2"/>
+    <line x1="0" y1="-8" x2="0" y2="8" stroke="#d99b26" stroke-width="2"/>
+    <line x1="130" y1="-6" x2="130" y2="6" stroke="#d99b26" stroke-width="2"/>
+    <line x1="260" y1="-8" x2="260" y2="8" stroke="#d99b26" stroke-width="2"/>
+    <text x="0" y="28" fill="#9fb0c2" font-family="sans-serif" font-size="16">0 ft</text>
+    <text x="115" y="28" fill="#9fb0c2" font-family="sans-serif" font-size="16">30 ft</text>
+    <text x="235" y="28" fill="#9fb0c2" font-family="sans-serif" font-size="16">60 ft · Grade I Listed</text>
+  </g>
+</svg>

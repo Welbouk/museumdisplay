@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900">
+  <defs>
+    <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#12273a"/>
+      <stop offset="100%" stop-color="#0b1824"/>
+    </linearGradient>
+    <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#28362f"/>
+      <stop offset="100%" stop-color="#1b2621"/>
+    </linearGradient>
+  </defs>
+  <rect width="1600" height="900" fill="url(#sea)"/>
+  <!-- Nautical Compass Lines -->
+  <g stroke="#d99b26" stroke-opacity="0.14" stroke-width="1.5">
+    <circle cx="800" cy="480" r="180" fill="none"/>
+    <circle cx="800" cy="480" r="340" fill="none" stroke-dasharray="8 8"/>
+    <line x1="800" y1="80" x2="800" y2="880"/>
+    <line x1="120" y1="480" x2="1480" y2="480"/>
+  </g>
+  <!-- Western Bank (Dartmouth Town, Naval College, Bayard's Cove, Dartmouth Castle) -->
+  <path d="M0,0 L650,0 C630,130 570,220 560,340 C550,450 585,540 615,635 C640,710 660,795 620,900 L0,900 Z" fill="url(#land)" stroke="#d99b26" stroke-width="3"/>
+  <!-- Eastern Bank (Kingswear) -->
+  <path d="M980,0 L1600,0 L1600,900 L995,900 C950,790 960,670 930,570 C900,460 915,320 960,210 C985,140 990,70 980,0 Z" fill="url(#land)" stroke="#d99b26" stroke-width="3"/>
+
+  <!-- River Dart Channel Labels -->
+  <text x="775" y="340" text-anchor="middle" fill="#6ea5cf" font-family="Georgia, serif" font-style="italic" font-size="34" letter-spacing="8">RIVER DART</text>
+  <text x="800" y="845" text-anchor="middle" fill="#6ea5cf" font-family="Georgia, serif" font-size="22" letter-spacing="5">ENGLISH CHANNEL</text>
+
+  <!-- Landmarks illustrated -->
+  <!-- Britannia Royal Naval College -->
+  <rect x="270" y="190" width="160" height="44" rx="4" fill="#b85b42" stroke="#f4f1ea" stroke-width="2"/>
+  <text x="350" y="262" text-anchor="middle" fill="#e8dec8" font-family="sans-serif" font-size="16">Britannia Royal Naval College</text>
+
+  <!-- The Butterwalk & Town Quay -->
+  <rect x="445" y="395" width="92" height="36" rx="4" fill="#d99b26" stroke="#f4f1ea" stroke-width="2"/>
+  <text x="350" y="418" text-anchor="middle" fill="#f4f1ea" font-family="Georgia, serif" font-size="18" font-weight="bold">The Butterwalk</text>
+
+  <!-- Bayard's Cove Fort -->
+  <polygon points="555,560 610,560 622,605 568,615" fill="#7c7a74" stroke="#f4f1ea" stroke-width="2"/>
+  <text x="455" y="592" text-anchor="middle" fill="#e8dec8" font-family="sans-serif" font-size="16">Bayard's Cove (1620)</text>
+
+  <!-- Dartmouth Castle -->
+  <circle cx="628" cy="755" r="26" fill="#7c7a74" stroke="#f4f1ea" stroke-width="3"/>
+  <text x="515" y="762" text-anchor="middle" fill="#e8dec8" font-family="sans-serif" font-size="16">Dartmouth Castle</text>
+
+  <!-- Kingswear Castle -->
+  <circle cx="965" cy="740" r="22" fill="#7c7a74" stroke="#f4f1ea" stroke-width="2"/>
+  <text x="1095" y="746" text-anchor="middle" fill="#e8dec8" font-family="sans-serif" font-size="16">Kingswear Castle</text>
+
+  <!-- Historic Harbour Chain -->
+  <line x1="654" y1="752" x2="942" y2="740" stroke="#d99b26" stroke-width="4" stroke-dasharray="10 8"/>
+
+  <!-- Header -->
+  <text x="68" y="66" fill="#d99b26" font-family="Georgia, serif" font-size="22" letter-spacing="4">MARITIME HERITAGE CHART · DEVON</text>
+  <text x="68" y="108" fill="#f4f1ea" font-family="Georgia, serif" font-size="38" font-weight="bold">DARTMOUTH HARBOUR &amp; ESTUARY</text>
+
+  <!-- Compass Rose -->
+  <g transform="translate(1410, 160)">
+    <circle cx="0" cy="0" r="68" fill="#10161d" stroke="#d99b26" stroke-width="2"/>
+    <polygon points="0,-54 12,-10 0,-20 -12,-10" fill="#d99b26"/>
+    <polygon points="0,54 12,10 0,20 -12,10" fill="#7c8f9e"/>
+    <polygon points="54,0 10,12 20,0 10,-12" fill="#7c8f9e"/>
+    <polygon points="-54,0 -10,12 -20,0 -10,-12" fill="#7c8f9e"/>
+    <text x="0" y="-76" text-anchor="middle" fill="#d99b26" font-family="Georgia, serif" font-size="22" font-weight="bold">N</text>
+  </g>
+</svg>
